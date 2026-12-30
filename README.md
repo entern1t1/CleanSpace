@@ -1,28 +1,47 @@
-# 清间 · CleanSpace
+# 清间
 
-轻量 Android 存储清理工具，支持扫描临时文件、大文件、重复文件、残留与安装包，手动确认清理。
+一个小型 Android 文件清理工具。用来找出共享存储中的垃圾文件、大文件和重复项，不常驻后台，也不假装能一键让手机变快。
 
-## 下载与安装
+- Android 8.0+
+- [下载 1.0.0 APK](https://github.com/entern1t1/CleanSpace/releases/tag/v1.0.0)
+- 安装包约 45 KB，无联网权限
 
-从本仓库的 [Releases](../../releases) 下载 APK。这是面向旧设备的测试构建，并非应用商店正式发布；实际兼容性可能因系统版本而异。
+## 界面
 
-Android 8.0+；只清理获授权的位置，不强行清理其他应用的私有数据。
+Android 11 测试环境实拍，容量和扫描结果来自独立测试机。
 
-## 隐私与安全
+| 存储概览 | 扫描结果 |
+| --- | --- |
+| <img src="docs/home.png" width="280" alt="存储概览" /> | <img src="docs/scan.png" width="280" alt="扫描结果" /> |
 
-发布内容不含个人云盘账号、密码、签名私钥、个人书籍或音乐。联网功能仅在你提供账户后使用你的云库。请仅访问有权访问的内容。
+**保护目录与规则**
 
-## 许可证
+<img src="docs/settings.png" width="280" alt="保护目录与规则" />
 
-本项目公开供用户体验和查看源码；暂未指定额外的代码再分发许可证。第三方依赖遵循各自授权。
+## 功能
 
----
+- 查看共享存储用量、可用空间和运行内存。
+- 扫描过期临时文件、日志、空目录、安装包、大文件、疑似卸载残留，以及自定义后缀。
+- 深度重复文件扫描：对候选文件计算完整 SHA-256，相同文件才归组，每组固定保留一份。
+- 查看图片、视频、音乐、书籍、文档等存储分类；只统计有权限并且没有被排除的范围。
+- 选择清理项、预估释放大小、二次确认后删除。删除前重新核对文件大小与修改时间；非空文件夹不会递归删除。
+- 保护曲间、页间、Android 私有目录及用户设置的排除目录。可调整大文件阈值与自定义后缀。
+- 授权使用情况统计后显示应用实际占用及缓存大小，并打开对应应用的系统设置。
 
-# 清间 / CleanSpace 1.0.0
+## 使用方法
 
-Native Android 8+ (API 26), target 34. No internet permission, no external libraries, no background cleaning service. No files are deleted until the user selects items and explicitly confirms. Scans are scoped to a user-granted document tree or authorized shared storage; Android/data and Android/obb plus the companion apps are excluded, with configurable folder exclusions. Duplicates use SHA-256 over complete files, with a protected keeper; destructive operations recheck metadata and, for duplicates, both hashes. APK cleanup, large files, empty folders, suspected uninstalled-app residue, temporary/log files, custom suffixes, app storage stats and system app settings are available. Other apps' private cache cannot be deleted automatically on standard Android.
+1. 安装后打开概览，选择「共享存储」或指定文件夹。Android 11 及以上全盘共享存储扫描需要系统的所有文件访问授权，也可以仅授权一个文件夹。
+2. 点击「开始扫描」，或者按需进行深度重复扫描。
+3. 在扫描结果按分类核对需要删除的文件。重复项会保护每组的一份。
+4. 点击清理所选并确认，查看本次释放量；不确认不会自动删除任何内容。
+5. 如需清其他应用的私有缓存：应用 → 分析应用占用 → 进入系统应用设置清理。
 
-## Build
-Android Gradle plugin 8.7.3 + Android SDK 35, or compile the native sources with Eclipse ECJ 3.38.0 and Android SDK build-tools 34.0.0; aapt2 link, d8 min-api 26, zipalign and apksigner. Use a persistent, private signing keystore for future updates. The signing key and Android SDK are intentionally excluded from this archive.
+普通 Android 应用无法直接清理其他应用私有缓存，也不能可靠地强制释放 RAM。清间不请求 root、不在后台自动杀进程。卸载残留只是疑似项，必须人工核对。删除文件不可撤销。
 
-OfflineTest uses only synthetic temporary files and verifies safe selection, exact duplicate matching and protected paths. No real phone data is included.
+## 构建
+
+原生 Android Java，无额外运行时依赖。JDK 17 或以上、SDK 35，运行 `gradle :app:assembleDebug`。离线测试覆盖重复组保留、保护路径与删除前核对等逻辑，实际设备的授权效果取决于 Android 版本。
+
+## 源码说明
+
+仓库内无私人云盘账号、真实书籍或音乐及签名私钥。源码公开供查看，暂未另外指定代码再分发许可证，第三方依赖遵循各自许可。
