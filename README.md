@@ -3,7 +3,7 @@
 一个小型 Android 文件清理工具。用来找出共享存储中的垃圾文件、大文件和重复项，不常驻后台，也不假装能一键让手机变快。
 
 - Android 8.0+
-- [下载 1.0.2 APK](https://github.com/entern1t1/CleanSpace/releases/tag/v1.0.2)
+- [下载 1.0.3 APK](https://github.com/entern1t1/CleanSpace/releases/tag/v1.0.3)
 - 安装包约 74 KB，无联网权限
 
 ## 新图标与关于页（1.0.2）
@@ -11,6 +11,12 @@
 新原创 A 圆润几何图标；关于页显示开发者 GitHub 头像、作者主页、项目、版本更新与使用许可。点击链接在系统浏览器打开，不增加联网权限。
 
 <img src="docs/v102-about.png" width="280" alt="关于页面（实际模拟器）" />
+
+## 白底蓝色图标（1.0.3）
+
+按用户指定原始图形制作轻量白底蓝色矢量图标。
+
+<img src="docs/v103-icon.png" width="96" alt="最终图标渲染" />
 
 ## 界面
 
@@ -63,7 +69,7 @@ Android 11 测试环境实拍，容量和扫描结果来自独立测试机。
 
 ## 更新记录
 
-[详细更新及测试说明](CHANGELOG.md) · [清间 1.0.1 发布页](https://github.com/entern1t1/CleanSpace/releases/tag/v1.0.2)。APK 74,307 字节，无新增联网权限，151 项安全验证通过。实体 XZ1 和 SD 卡待验证。
+[详细更新及测试说明](CHANGELOG.md) · [清间 1.0.1 发布页](https://github.com/entern1t1/CleanSpace/releases/tag/v1.0.3)。APK 74,307 字节，无新增联网权限，151 项安全验证通过。实体 XZ1 和 SD 卡待验证。
 
 ## 构建
 
