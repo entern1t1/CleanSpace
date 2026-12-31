@@ -1,6 +1,6 @@
 # 清间
 
-一个小型 Android 文件清理工具。用来找出共享存储中的垃圾文件、大文件和重复项，不常驻后台，也不假装能一键让手机变快。
+清间是一款为 Sony Xperia XZ1 等老款 Android 手机和小屏设备制作的轻量文件清理工具。以 XZ1 为重点适配目标，用来找出共享存储中的垃圾文件、大文件和重复项，不常驻后台，也不假装能一键让手机变快。
 
 - Android 8.0+
 - [下载 1.0.3 APK](https://github.com/entern1t1/CleanSpace/releases/tag/v1.0.3)
